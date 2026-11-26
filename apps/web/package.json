@@ -1,0 +1,30 @@
+{
+  "name": "@perfflags/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "images:generate": "tsx scripts/generateHeroImages.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@flagsmith/nodejs": "^9.5.0",
+    "@perfflags/experiment-contract": "workspace:*",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "web-vitals": "^6.2.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "sharp": "^0.35.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

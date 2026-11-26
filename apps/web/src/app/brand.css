@@ -1,0 +1,262 @@
+.brand-surface {
+  --paper: light-dark(#f4f1ea, #0f0f0e);
+  --paper-raised: light-dark(#fbf9f4, #161614);
+  --paper-sunken: light-dark(#ebe7dd, #0a0a09);
+  --ink: light-dark(#141414, #ecebe6);
+  --ink-soft: light-dark(#4a463f, #b5b2a8);
+  --ink-faint: light-dark(#857f73, #77746b);
+  --rule: light-dark(#d8d2c4, #2a2925);
+  --rule-strong: light-dark(#bdb6a6, #3c3a35);
+  --highlight: light-dark(#d9f26b, #7a6524);
+  --highlight-ink: light-dark(#141414, #f5f1e3);
+  --series-1: light-dark(#257de0, #338ced);
+  --series-2: light-dark(#f47230, #e76624);
+  --series-3: light-dark(#00b894, #00a888);
+  --verdict-good: light-dark(#0f6b2c, #7ee2a0);
+  --verdict-bad: light-dark(#b42318, #ff8a7a);
+  --verdict-pending: light-dark(#8a6a00, #f2c94c);
+  --font-display-stack: var(--font-display), 'Iowan Old Style', Georgia, serif;
+  --font-body-stack: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-data-stack: var(--font-mono), ui-monospace, 'SF Mono', monospace;
+  --radius-small: 4px;
+  --radius-card: 8px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body-stack);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:where(.brand-surface) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-surface ::selection {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-data-stack);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.logo-mark {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.logo-mark::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  height: 45%;
+  background: var(--highlight);
+  border: 1.5px solid var(--ink);
+  transition: height 400ms var(--ease-spring);
+}
+
+.logo:hover .logo-mark::before {
+  height: 75%;
+}
+
+.marker {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.42em;
+  color: inherit;
+  padding: 0 0.08em;
+  animation: marker-sweep 900ms var(--ease-out) 450ms both;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+.button svg {
+  transition: transform 220ms var(--ease-out);
+}
+
+.button:hover:not(:disabled) svg:last-child {
+  transform: translateX(3px);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button-primary {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 var(--highlight);
+}
+
+.button-primary:hover:not(:disabled) {
+  box-shadow: 5px 5px 0 var(--highlight);
+  transform: translate(-1px, -1px);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: var(--paper-raised);
+}
+
+.button-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.button-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease-out);
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+}
+
+.theme-toggle svg {
+  transition: transform 500ms var(--ease-spring);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-25deg);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-data-stack);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.reveal {
+  animation: rise 640ms var(--ease-out) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marker-sweep {
+  from {
+    background-size: 0% 0.42em;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-surface *,
+  .brand-surface *::before,
+  .brand-surface *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
