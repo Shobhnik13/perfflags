@@ -5,6 +5,7 @@ import type {CSSProperties} from 'react';
 import {ActionButton} from '@/components/ActionButton';
 import {CountUp} from '@/components/CountUp';
 import {FindingList} from '@/components/FindingList';
+import {FlaggedFixList} from '@/components/FlaggedFixList';
 import {ArrowLeftIcon, ArrowRightIcon, SparkIcon} from '@/components/icons';
 import {ScoreRing} from '@/components/ScoreRing';
 import {StatTile} from '@/components/StatTile';
@@ -32,7 +33,7 @@ export default async function ScanPage({params}: ScanPageProps) {
         <p className="eyebrow">Lighthouse {scan.lighthouseVersion} · mobile</p>
         <h1 className="page-title">{describeUrlPath(scan.targetUrl)}</h1>
         <p className="page-subtitle">
-          Scanned {formatRelativeTime(scan.createdAt)}. Lighthouse simulates a mid-range phone; the experiment later measures real loads per variant.
+          Scanned {formatRelativeTime(scan.createdAt)}. Lighthouse sees what every user gets today, with all fixes behind the flag switched off.
         </p>
       </section>
 
@@ -63,6 +64,14 @@ export default async function ScanPage({params}: ScanPageProps) {
           <h2 className="section-title">What Lighthouse found</h2>
         </div>
         <FindingList findings={scan.findings} />
+      </section>
+
+      <section className="section">
+        <div className="section-header">
+          <h2 className="section-title">Fixes behind the flag</h2>
+          <span className="section-note">already in the code, switched off for every user</span>
+        </div>
+        <FlaggedFixList findings={scan.findings} />
       </section>
 
       <section className="section">

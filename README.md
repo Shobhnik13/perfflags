@@ -1,8 +1,8 @@
 # PerfFlags
 
-Your agent suggests dozens of performance fixes. PerfFlags tests each one as a **Flagsmith experiment** on real browsers and ships only the fixes users actually feel.
+Developers and coding agents push fixes behind feature flags every day. But do we actually know which ones help users?
 
-Lighthouse finds the problems, Claude plans variants, Flagsmith splits visitors and judges the winner with its Bayesian engine, and a person approves every change.
+PerfFlags turns the fixes waiting behind a flag into a **Flagsmith experiment**. Lighthouse shows what users get today, an agent designs the experiment from the findings, real browsers measure real load times, Flagsmith's Bayesian engine picks the winner, and a person turns on only that fix.
 
 ## Keys you need
 

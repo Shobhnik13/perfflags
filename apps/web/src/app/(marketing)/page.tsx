@@ -1,25 +1,30 @@
+import {headers} from 'next/headers';
 import Link from 'next/link';
 import type {CSSProperties} from 'react';
 
 import {ArrowRightIcon} from '@/components/icons';
+import {GitHubStarLink} from '@/components/landing/GitHubStarLink';
 import {HeroDemo} from '@/components/landing/HeroDemo';
+import {OnboardAgentButton} from '@/components/landing/OnboardAgentButton';
 import {ScrollReveal} from '@/components/landing/ScrollReveal';
 import {SpotlightGrid} from '@/components/landing/SpotlightGrid';
 import {ThemeToggle} from '@/components/ThemeToggle';
 import {demoExperimentArms, demoExperimentFootnote} from '@/lib/demoExperiment';
 import {formatPercent} from '@/lib/format';
+import {isLocalHost} from '@/lib/localHost';
+import {repositoryUrl} from '@/lib/onboardingPrompt';
 import {dashboardRoutes} from '@/lib/routes';
 
 const workflowSteps = [
   {
     label: '01 · Scan',
-    title: 'Lighthouse finds what is slowing the page',
-    body: 'Run a scan on any URL. Lighthouse 13 insights become plain findings: a heavy hero image, a lazy-loaded LCP element, a missing priority hint.',
+    title: 'See what users get today',
+    body: 'Lighthouse scans the live page, the version your users see with every flag off. Its findings show what is slow: a heavy hero image, lazy-loading, no priority hint.',
   },
   {
     label: '02 · Plan',
-    title: 'An agent turns findings into variants',
-    body: 'Claude proposes a hypothesis and up to two variants to test against your current page. Code rejects any variant the findings do not justify.',
+    title: 'An agent picks which flagged fixes to test',
+    body: 'Your fixes already sit behind a flag. Claude reads the findings and designs the experiment: which fixes, in which combinations, so the result shows which one matters.',
   },
   {
     label: '03 · Measure',
@@ -28,15 +33,21 @@ const workflowSteps = [
   },
   {
     label: '04 · Ship',
-    title: 'Ship what users feel. Skip the rest.',
-    body: "Flagsmith's Bayesian engine calls the winner. You approve, and the winner rolls out on the same flag. Losing fixes never reach production.",
+    title: 'Turn on only what wins',
+    body: "Flagsmith's Bayesian engine calls the winner. You approve, and the winner is turned on for everyone on the same flag. Losing fixes stay off.",
   },
 ];
 
 const problemPoints = [
-  {title: 'Agents suggest everything', body: 'Ask for "faster" and you get dozens of plausible fixes, all applied at once, none isolated.'},
-  {title: 'Scores measure a lab', body: 'A Lighthouse score is one simulated load. It cannot tell you whether a real shopper stayed or left.'},
-  {title: 'Nobody runs the experiment', body: 'Setting up flags, metrics and a fair split for every fix takes longer than writing the fix. So nobody does.'},
+  {title: 'Code ships behind flags', body: 'Developers and coding agents merge fixes every day, wrapped in a feature flag so they can be turned on later.'},
+  {
+    title: 'Flags get flipped, not tested',
+    body: 'Someone moves the flag from off to on and moves on. Nobody compares the users who got the fix with the users who did not.',
+  },
+  {
+    title: 'Experiments feel like extra work',
+    body: 'Variants, metrics, a fair split and the statistics for every fix take longer than the fix itself. So the experiment never happens.',
+  },
 ];
 
 const flagsmithFeatures = [
@@ -48,7 +59,8 @@ const flagsmithFeatures = [
   {name: 'CLI and API', detail: 'The agent provisions everything through the Flagsmith CLI. A person approves each step.'},
 ];
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const isRunningLocally = isLocalHost((await headers()).get('host'));
   const controlArm = demoExperimentArms.find((arm) => arm.verdict === 'baseline');
   const shippedArm = demoExperimentArms.find((arm) => arm.verdict === 'ship');
   const slowestLoadSeconds = Math.max(...demoExperimentArms.map((arm) => arm.meanLargestContentfulPaintSeconds));
@@ -68,9 +80,16 @@ export default function LandingPage() {
           </nav>
           <div className="marketing-nav-actions">
             <ThemeToggle />
-            <Link href={dashboardRoutes.home} className="button button-primary">
-              Open dashboard <ArrowRightIcon size={15} />
-            </Link>
+            {isRunningLocally ? (
+              <>
+                <GitHubStarLink />
+                <Link href={dashboardRoutes.home} className="button button-primary">
+                  Open dashboard <ArrowRightIcon size={15} />
+                </Link>
+              </>
+            ) : (
+              <GitHubStarLink emphasis="primary" />
+            )}
           </div>
         </div>
       </header>
@@ -79,21 +98,23 @@ export default function LandingPage() {
         <section className="hero">
           <div className="marketing-container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow reveal">Performance experiments · built on Flagsmith</p>
+              <p className="eyebrow reveal">Feature flag experiments · built on Flagsmith</p>
               <h1 className="hero-title reveal" style={{'--stagger': '80ms'} as CSSProperties}>
-                Your agent shipped 100 speed fixes. <span className="marker">Which ones did users feel?</span>
+                Your code ships behind feature flags. <span className="marker">Do you know which ones help users?</span>
               </h1>
               <p className="hero-subtitle reveal" style={{'--stagger': '160ms'} as CSSProperties}>
-                PerfFlags turns every performance fix into a Flagsmith experiment, measures real load times in real browsers, and ships only the fixes that make
-                the experience better. The rest never reach production.
+                Developers and agents push fixes behind flags every day. PerfFlags turns them into Flagsmith experiments, measures what real users get, and
+                turns on only the fixes that make the experience better.
               </p>
               <div className="hero-actions reveal" style={{'--stagger': '240ms'} as CSSProperties}>
-                <Link href={dashboardRoutes.home} className="button button-primary button-large">
-                  Test your first fix <ArrowRightIcon size={16} />
-                </Link>
-                <a href="#proof" className="button button-secondary button-large">
-                  See a real result
-                </a>
+                {isRunningLocally ? (
+                  <Link href={dashboardRoutes.home} className="button button-primary button-large">
+                    Test your first fix <ArrowRightIcon size={16} />
+                  </Link>
+                ) : (
+                  <GitHubStarLink size="large" emphasis="primary" />
+                )}
+                <OnboardAgentButton />
               </div>
               <dl className="hero-facts reveal" style={{'--stagger': '320ms'} as CSSProperties}>
                 <div>
@@ -105,7 +126,7 @@ export default function LandingPage() {
                   <dd>Flagsmith Bayesian engine</dd>
                 </div>
                 <div>
-                  <dt>Shipped by</dt>
+                  <dt>Turned on by</dt>
                   <dd>a person, never the agent</dd>
                 </div>
               </dl>
@@ -118,7 +139,7 @@ export default function LandingPage() {
           <div className="marketing-container">
             <p className="eyebrow">The problem</p>
             <h2 className="section-statement">
-              Lighthouse went from 62 to 94. <em>Conversion didn&apos;t move.</em> Nobody knows which fix did what.
+              Every fix ships behind a flag. <em>Then someone turns it on and hopes.</em>
             </h2>
             <ScrollReveal className="problem-grid">
               {problemPoints.map((point, pointIndex) => (
@@ -157,7 +178,7 @@ export default function LandingPage() {
             <div>
               <p className="eyebrow">A real result</p>
               <h2 className="section-title">
-                Two fixes the agent was sure about. <em>One of them did nothing.</em>
+                Two fixes behind one flag. <em>One of them did nothing.</em>
               </h2>
               <p className="section-body">
                 Removing <code>loading=&quot;lazy&quot;</code> is the textbook fix for a slow hero. On a 2.3 MB image it changed nothing: the download was the
@@ -266,12 +287,19 @@ export default function LandingPage() {
         <section className="final-cta">
           <div className="marketing-container final-cta-inner">
             <h2>
-              Stop shipping fixes <em>on faith.</em>
+              Your code is behind flags. <em>Turn on what works.</em>
             </h2>
-            <p>Scan a page, let the agent plan the test, and find out what your users actually feel.</p>
-            <Link href={dashboardRoutes.home} className="button button-primary button-large">
-              Open the dashboard <ArrowRightIcon size={16} />
-            </Link>
+            <p>Scan a page, let the agent design the experiment, and let Flagsmith prove which fix your users actually feel.</p>
+            <div className="final-cta-actions">
+              {isRunningLocally ? (
+                <Link href={dashboardRoutes.home} className="button button-primary button-large">
+                  Open the dashboard <ArrowRightIcon size={16} />
+                </Link>
+              ) : (
+                <OnboardAgentButton />
+              )}
+              <GitHubStarLink size="large" emphasis={isRunningLocally ? 'secondary' : 'primary'} />
+            </div>
           </div>
         </section>
       </main>
@@ -282,7 +310,12 @@ export default function LandingPage() {
             <span className="logo-mark" />
             perfflags
           </span>
-          <span>Built for Toggle Wars, the Flagsmith Experimentation hackathon.</span>
+          <span className="footer-links">
+            <span>Built for Toggle Wars, the Flagsmith Experimentation hackathon.</span>
+            <a href={repositoryUrl} target="_blank" rel="noreferrer" className="footer-link">
+              GitHub
+            </a>
+          </span>
         </div>
       </footer>
     </>

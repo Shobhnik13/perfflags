@@ -19,11 +19,11 @@ export default async function DashboardHomePage() {
   return (
     <>
       <section className="page-hero reveal">
-        <p className="eyebrow">Performance experiments on Flagsmith</p>
-        <h1 className="page-title">Prove a speed fix helps real users before you ship it.</h1>
+        <p className="eyebrow">Feature flag experiments on Flagsmith</p>
+        <h1 className="page-title">Find out which fixes behind your flags actually help users.</h1>
         <p className="page-subtitle">
-          PerfFlags scans a page with Lighthouse, lets an agent turn the findings into a Flagsmith experiment, measures real load times in real browsers, and
-          ships the winner on the same flag. A person approves every change.
+          Scan the live page, let the agent design an experiment from the fixes already behind your flag, measure real load times in real browsers, and turn on
+          only the winner. A person approves every change.
         </p>
       </section>
 

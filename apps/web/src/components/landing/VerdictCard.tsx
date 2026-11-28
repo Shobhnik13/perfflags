@@ -3,7 +3,7 @@ import type {CSSProperties} from 'react';
 import {demoExperimentArms} from '@/lib/demoExperiment';
 import {formatPercent} from '@/lib/format';
 
-const verdictLabels = {baseline: 'baseline', ship: 'ship it', reject: 'skip it'} as const;
+const verdictLabels = {baseline: 'baseline', ship: 'turn on', reject: 'keep off'} as const;
 
 export function VerdictCard() {
   const testedArms = demoExperimentArms.filter((arm) => arm.verdict !== 'baseline');

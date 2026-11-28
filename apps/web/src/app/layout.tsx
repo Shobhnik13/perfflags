@@ -12,9 +12,9 @@ const geistMono = Geist_Mono({subsets: ['latin'], variable: '--font-mono'});
 const instrumentSerif = Instrument_Serif({subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-display'});
 
 export const metadata: Metadata = {
-  title: 'PerfFlags — prove your performance fixes help real users',
+  title: 'PerfFlags — find out which flagged fixes help users',
   description:
-    'Your agent suggests dozens of speed fixes. PerfFlags tests each one as a Flagsmith experiment on real browsers and ships only the ones users feel.',
+    'Developers and agents ship fixes behind feature flags. PerfFlags tests them as Flagsmith experiments on real browsers and turns on only the ones users feel.',
 };
 
 export default async function RootLayout({children}: {children: ReactNode}) {

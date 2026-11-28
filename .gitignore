@@ -8,3 +8,5 @@ flagsmith.env
 .DS_Store
 apps/web/public/images/hero.*
 *.tsbuildinfo
+.vercel
+.env*

@@ -256,9 +256,16 @@
   color: var(--ink-soft);
 }
 
-.transcript-check {
-  color: var(--verdict-good);
-  margin-right: 6px;
+.transcript-flag-state {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 5px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
 }
 
 .transcript-more {
@@ -829,6 +836,194 @@
 
 .decision-log li:hover {
   background: var(--paper);
+}
+
+.onboard-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 10px 10px 0 var(--highlight);
+}
+
+.onboard-dialog[open] {
+  animation: dialog-in 320ms var(--ease-spring) both;
+}
+
+.onboard-dialog::backdrop {
+  background: color-mix(in srgb, var(--paper-sunken) 70%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.onboard-panel {
+  display: grid;
+  gap: 18px;
+  padding: 26px;
+}
+
+.onboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.onboard-header .eyebrow {
+  margin-bottom: 6px;
+}
+
+.onboard-title {
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.onboard-tabs {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+
+.onboard-tab {
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.onboard-tab + .onboard-tab {
+  border-left: 1px solid var(--ink);
+}
+
+.onboard-tab-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.onboard-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.onboard-steps code,
+.onboard-keys code {
+  font-family: var(--font-data-stack);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.onboard-prompt {
+  position: relative;
+}
+
+.onboard-prompt pre {
+  margin: 0;
+  max-height: 340px;
+  overflow: auto;
+  padding: 58px 18px 18px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-small);
+  background: var(--paper-raised);
+  font-family: var(--font-data-stack);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  color: var(--ink-soft);
+}
+
+.onboard-copy {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.onboard-copied {
+  animation: copied-pop 360ms var(--ease-spring);
+}
+
+.onboard-keys {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+@keyframes copied-pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.github-star-icon {
+  display: inline-flex;
+  color: var(--ink-faint);
+  transition:
+    color 200ms var(--ease-out),
+    transform 400ms var(--ease-spring);
+}
+
+.github-star:hover .github-star-icon {
+  color: var(--highlight);
+  transform: rotate(72deg) scale(1.2);
+}
+
+.github-star:hover .github-star-icon svg {
+  fill: currentColor;
+}
+
+.final-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-link {
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule-strong);
+  transition:
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.footer-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 @keyframes stamp {
